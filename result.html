@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Result - Steno Practice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h2>Result & Analysis</h2>
+
+<div id="resultBox"></div>
+
+<div class="gemini-check-wrap">
+  <button type="button" id="geminiCheckButton" class="gemini-check-button">
+    <svg class="gemini-mark" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 1.8c1.35 5.2 4.95 8.8 10.2 10.2-5.25 1.35-8.85 4.95-10.2 10.2C10.65 16.95 7.05 13.35 1.8 12 7.05 10.6 10.65 7 12 1.8Z" fill="currentColor"/>
+    </svg>
+    Check with Gemini
+  </button>
+  <p class="gemini-privacy-note">Optional: clicking sends flagged word pairs and short context to Gemini for review. Your full passage and transcription are not sent.</p>
+</div>
+
+<div id="geminiChatPanel" class="gemini-chat-panel" hidden>
+  <div class="gemini-chat-header" title="Drag to move the Gemini panel">
+    <div class="gemini-chat-title">
+      <span class="gemini-chat-title-mark">✦</span>
+      <span>Gemini result assistant</span>
+      <span class="gemini-drag-hint">Drag to move</span>
+    </div>
+    <button type="button" id="geminiChatClose" class="gemini-chat-close" aria-label="Minimise chat" title="Minimise">×</button>
+  </div>
+  <div id="geminiChatLog" class="gemini-chat-log" aria-live="polite"></div>
+  <div id="geminiChatStatus" class="gemini-chat-status">Your result is ready. Start the check when you are ready.</div>
+  <div class="gemini-chat-compose">
+    <textarea id="geminiChatInput" rows="2" maxlength="1200" placeholder="Ask Gemini about your result…" disabled></textarea>
+    <button type="button" id="geminiChatSend" disabled>Send</button>
+  </div>
+  <div class="gemini-chat-resize" aria-label="Resize Gemini panel" title="Drag to resize"><span>⌟</span></div>
+</div>
+
+<hr>
+
+<h3>Comparison</h3>
+<div class="comparison-legend" aria-label="Comparison colour guide">
+  <span class="legend-item"><span class="legend-omitted">Red text</span> — Omitted word</span>
+  <span class="legend-item"><span class="legend-wrong">Yellow highlight</span> — Wrong word</span>
+  <span class="legend-item"><span class="legend-typed">Blue underline</span> — Typed mistake</span>
+</div>
+<div class="comparison-boxes">
+  <div class="comparison-box" id="originalBox"></div>
+  <div class="comparison-box" id="typedBox"></div>
+</div>
+
+<div class="download-result-wrap">
+<button type="button" class="download-result-btn" onclick="downloadResult()">Download Result</button>
+</div>
+
+<div class="buttons">
+<button onclick="retryTest()">Retry</button>
+<button onclick="goHome()">Home</button>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
