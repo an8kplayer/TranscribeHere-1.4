@@ -1,4 +1,4 @@
-const CACHE_NAME = "transcribehere-v8";
+const CACHE_NAME = "transcribehere-v10";
 
 const FILES_TO_CACHE = [
   "index.html",
